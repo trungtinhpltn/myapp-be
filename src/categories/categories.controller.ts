@@ -12,17 +12,17 @@ import {
   Query,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
-import { CategoryService } from './category.service.js';
-import { PaginationDto } from '../common/dto/pagination-query.dto.js';
-import { Roles } from '../auth/decorators/role.decorator.js';
 import { Role } from '@prisma/client';
+import { Roles } from '../auth/decorators/role.decorator.js';
+import { PaginationDto } from '../common/dto/pagination-query.dto.js';
+import { CategoriesService } from './categories.service.js';
 import { CategoryDto } from './dto/category.dto.js';
 
 @ApiBearerAuth('access-token')
 @Controller('categories')
 @ApiTags('Categories')
-export class CategoryController {
-  constructor(private readonly service: CategoryService) {}
+export class CategoriesController {
+  constructor(private readonly service: CategoriesService) {}
 
   @Get()
   findAll(@Query() q: PaginationDto) {

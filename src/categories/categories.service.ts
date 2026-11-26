@@ -10,7 +10,7 @@ import { paginate, skipOf } from '../common/paginate.js';
 import { CategoryDto } from './dto/category.dto.js';
 
 @Injectable()
-export class CategoryService {
+export class CategoriesService {
   constructor(private readonly prisma: PrismaService) {}
 
   async findAll(q: PaginationDto) {

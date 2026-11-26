@@ -10,7 +10,7 @@ import { PrismaService } from '../prisma/prisma.serive.js';
 import { CreateSupplierDto } from './dto/supplier.dto.js';
 
 @Injectable()
-export class SupplierService {
+export class SuppliersService {
   constructor(private readonly prisma: PrismaService) {}
 
   async findAll(q: PaginationDto) {

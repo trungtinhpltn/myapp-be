@@ -12,20 +12,27 @@ import {
   Query,
 } from '@nestjs/common';
 import { ApiBearerAuth } from '@nestjs/swagger';
-import { SupplierService } from './supplier.service.js';
-import { PaginationDto } from '../common/dto/pagination-query.dto.js';
+import {
+  CreateProductDto,
+  ProductQueryDto,
+  UpdateProductDto,
+} from './dto/product.dto.js';
+import { ProductsService } from './products.service.js';
 import { Roles } from '../auth/decorators/role.decorator.js';
 import { Role } from '@prisma/client';
-import { CreateSupplierDto } from './dto/supplier.dto.js';
 
-@Controller('suppliers')
+@Controller('products')
 @ApiBearerAuth('access-token')
-export class SupplierController {
-  constructor(private readonly service: SupplierService) {}
-
+export class ProductsControllers {
+  constructor(private readonly service: ProductsService) {}
   @Get()
-  findAll(@Query() q: PaginationDto) {
+  findAll(@Query() q: ProductQueryDto) {
     return this.service.findAll(q);
+  }
+
+  @Get('barcode/:barcode')
+  findByBarcode(@Param('barcode') barcode: string) {
+    return this.service.findByBarcode(barcode);
   }
 
   @Get(':id')
@@ -35,13 +42,13 @@ export class SupplierController {
 
   @Post()
   @Roles(Role.ADMIN)
-  create(@Body() dto: CreateSupplierDto) {
+  create(@Body() dto: CreateProductDto) {
     return this.service.create(dto);
   }
 
   @Patch(':id')
   @Roles(Role.ADMIN)
-  update(@Param('id', ParseIntPipe) id: number, dto: CreateSupplierDto) {
+  update(@Param('id', ParseIntPipe) id: number, dto: UpdateProductDto) {
     return this.service.update(id, dto);
   }
 
