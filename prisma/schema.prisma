@@ -177,3 +177,12 @@ model StockMovement {
   @@index([productId, createdAt])
 }
 
+model LoyaltySetting {
+  id                Int     @id @default(1)
+  earnAmount        Int     @default(10000) // cứ 10.000đ...
+  earnPoints        Int     @default(10)    // ...được 10 điểm
+  pointValue        Int     @default(10)    // 1 điểm = 10đ khi đổi giảm giá
+  minPointsToRedeem Int     @default(1000)  // đạt 1.000 điểm mới được đổi
+  maxRedeemPercent  Int     @default(50)    // giảm tối đa 50% hóa đơn
+  isEnabled         Boolean @default(true)
+}

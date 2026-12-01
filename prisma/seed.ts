@@ -3,6 +3,20 @@ import * as bcrypt from 'bcrypt';
 const prisma = new PrismaClient();
 
 async function main() {
+  await prisma.loyaltySetting.upsert({
+    where: { id: 1 },
+    update: {},
+    create: {
+      id: 1,
+      earnAmount: 10000,
+      earnPoints: 10,
+      pointValue: 10,
+      minPointsToRedeem: 1000,
+      maxRedeemPercent: 50,
+      isEnabled: true,
+    },
+  });
+
   const exist = await prisma.user.findFirst({
     where: {
       username: 'admin',
@@ -18,9 +32,8 @@ async function main() {
         role: 'ADMIN',
       },
     });
-  }
-  else{
-    console.log("Existed")
+  } else {
+    console.log('Existed');
   }
 }
 main().finally(() => prisma.$disconnect());
