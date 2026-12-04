@@ -12,6 +12,7 @@ import { CateogoriesModule } from './categories/categories.module.js';
 import { ProductsModule } from './products/products.module.js';
 import { SuppliersModule } from './suppliers/suppliers.module.js';
 import { PurchaseOrdersModule } from './purchase-orders/purchase-orders.module.js';
+import { CustomersModule } from './customers/customers.module.js';
 
 @Module({
   imports: [
@@ -23,6 +24,7 @@ import { PurchaseOrdersModule } from './purchase-orders/purchase-orders.module.j
     ProductsModule,
     SuppliersModule,
     PurchaseOrdersModule,
+    CustomersModule,
   ],
   controllers: [AppController],
   providers: [
