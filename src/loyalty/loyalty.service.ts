@@ -1,6 +1,13 @@
-import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.serive.js';
-import { LoyaltyPreviewDto, PatchLoyaltySettingDto } from './dto/loyalty.dto.js';
+import {
+  LoyaltyPreviewDto,
+  PatchLoyaltySettingDto,
+} from './dto/loyalty.dto.js';
 import { LoyaltySetting } from '@prisma/client';
 
 @Injectable()
@@ -16,9 +23,9 @@ export class LoyaltyService {
   }
 
   /**  Điểm tích được */
-  calcEarn(s: LoyaltySetting, finalAmount: number): number {
-    if (!s.isEnabled || finalAmount <= 0) return 0;
-    return Math.floor(finalAmount / s.earnAmount);
+  calcEarn(s: LoyaltySetting, finalAmount: number, pointsUsed = 0): number {
+    if (!s.isEnabled || finalAmount <= 0 || pointsUsed > 0) return 0;
+    return Math.floor(finalAmount / s.earnAmount) * s.earnPoints;
   }
 
   /** Số điểm tối đa khách có thể dùng cho giỏ này */
@@ -76,7 +83,7 @@ export class LoyaltyService {
       dto.subtotal,
       dto.pointsToUse ?? 0,
     );
-    
+
     const finalAmount = dto.subtotal - discount;
 
     return {
@@ -86,7 +93,9 @@ export class LoyaltyService {
       pointsUsed,
       discountAmount: discount,
       finalAmount,
-      pointsEarned: dto.customerId ? this.calcEarn(s, finalAmount) : 0,
+      pointsEarned: dto.customerId
+        ? this.calcEarn(s, finalAmount, pointsUsed)
+        : 0,
     };
   }
 }
